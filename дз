@@ -1,0 +1,47 @@
+#include <iostream>
+#include <typeinfo>
+#include <windows.h>
+using namespace std;
+
+template <typename T>
+void showType(T value) {
+    cout << "Тип: " << typeid(value).name() << endl;
+}
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+    int a = 5;
+    double b = 3.14;
+    char c = 'A';
+
+    showType(a);
+    showType(b);
+    showType(c);
+
+    return 0;
+}
+////////////////////////////////////////////////////2
+
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+void showChar(int num) {
+    char c = *reinterpret_cast<char*>(&num);
+    cout << "Символ: " << c << endl;
+}
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+    int n;
+    cout << "Введіть число: ";
+    cin >> n;
+
+    showChar(n);
+
+    return 0;
+}
